@@ -628,7 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const worksSection = document.getElementById('works');
   const roadCanvas = document.getElementById('worksRoadCanvas');
   const roadCtx = roadCanvas ? roadCanvas.getContext('2d') : null;
-  const workCards = Array.from(document.querySelectorAll('#worksList .work-card-box'));
+  const workCards = Array.from(document.querySelectorAll('#worksList .work-card-box, #skillsList .road-skill-anchor'));
 
   let roadPoints = []; // [{ x, y, len }]
   let roadTotalLen = 0;
@@ -757,8 +757,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const vh = window.innerHeight || 900;
     // Active horizon line stays smoothly around 66% down the viewport as you scroll through #works
     const revealY = vh * 0.66 - rect.top;
-    const span = Math.max(1, roadEndY - roadStartY);
-    roadTargetP = Math.max(0, Math.min(1, (revealY - roadStartY) / span));
+    // Map scroll height to actual arc length, keeping the tip aligned even with
+    // differently sized project cards and skills checkpoints.
+    if (revealY <= roadStartY) { roadTargetP = 0; return; }
+    if (revealY >= roadEndY) { roadTargetP = 1; return; }
+    let lo = 0, hi = roadPoints.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (roadPoints[mid].y <= revealY) lo = mid; else hi = mid;
+    }
+    const a = roadPoints[lo], b = roadPoints[hi];
+    const t = Math.max(0, Math.min(1, (revealY - a.y) / Math.max(.001, b.y - a.y)));
+    roadTargetP = (a.len + (b.len - a.len) * t) / roadTotalLen;
   }
 
   function drawCurvingRoad() {
@@ -885,6 +895,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   setTimeout(buildCurvingRoadPath, 160);
   window.addEventListener('load', buildCurvingRoadPath);
+  if (worksSection && typeof ResizeObserver !== 'undefined') {
+    let roadResizeFrame = 0;
+    new ResizeObserver(() => {
+      cancelAnimationFrame(roadResizeFrame);
+      roadResizeFrame = requestAnimationFrame(buildCurvingRoadPath);
+    }).observe(worksSection);
+  }
 
   /* ========================================================================
      11. VIDEO CARD CONTROLS (NATIVE HTML5 PLAYER FOR THINK WITH PRASHANT)

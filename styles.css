@@ -3875,3 +3875,22 @@ a.work-card-box:hover .work-card-visit {
     animation: none !important;
   }
 }
+
+/* Extended works road + matching capability checkpoints */
+.work-draft-label { font: 600 .78rem 'JetBrains Mono',monospace; color: var(--ink-secondary); letter-spacing:.02em; }
+.work-placeholder { display:grid; place-content:center; justify-items:center; gap:8px; background: repeating-linear-gradient(135deg,#f4f2ec,#f4f2ec 18px,#ece9df 18px,#ece9df 19px); }
+.placeholder-number { font:600 clamp(2.5rem,7vw,5rem) 'Fraunces',Georgia,serif; color:var(--ink-ash); }
+.placeholder-label { font:600 clamp(.56rem,1vw,.78rem) 'JetBrains Mono',monospace; letter-spacing:.08em; color:var(--ink-secondary); }
+.skills-journey { position:relative; padding-top:clamp(100px,12vw,180px); }
+.skills-header { position:relative; z-index:3; max-width:650px; margin:0 auto clamp(80px,9vw,120px); padding:32px 24px; border:1px solid rgba(212,148,58,.3); border-radius:22px; background:#fff; text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px; box-shadow:0 12px 35px rgba(17,17,19,.06); }
+.skills-list { display:flex; flex-direction:column; gap:clamp(80px,10vh,128px); }
+.skill-sign { position:relative; z-index:3; min-height:210px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:14px; padding:clamp(24px,4vw,50px); border:1.5px solid var(--ochre); border-radius:22px; background:#242429; color:#fff; overflow:hidden; box-shadow:0 18px 40px rgba(17,17,19,.14); }
+.skill-sign::after { content:''; position:absolute; top:0; right:0; width:12px; height:100%; background:repeating-linear-gradient(135deg,#f2dc1b 0 12px,#242429 12px 24px); }
+.skill-mile { font:600 .75rem 'JetBrains Mono',monospace; letter-spacing:.13em; color:#f2dc1b; }
+.skill-icon { font:600 1.5rem 'JetBrains Mono',monospace; display:grid; place-items:center; width:58px; height:58px; background:#f2dc1b; color:#242429; border-radius:14px; }
+.skill-name { font:600 clamp(1.7rem,3vw,2.7rem)/1.12 'Fraunces',Georgia,serif; letter-spacing:-.02em; margin:0; }
+.skill-description { font-size:1rem; line-height:1.6; color:var(--ink-secondary); }
+.skill-tags { list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:8px 0 0; }
+.skill-tags li { border:1px solid rgba(212,148,58,.3); background:#fbf8ed; border-radius:999px; padding:7px 12px; font:500 .76rem 'Inter',sans-serif; color:var(--ink-ash); }
+.work-row--right .skill-tags { justify-content:flex-end; }
+@media(max-width:1080px) { .work-row--right .skill-sign {order:1} .work-row--right .skill-info {order:2} .work-row--right .skill-tags {justify-content:flex-start} .skills-list{gap:72px} }
