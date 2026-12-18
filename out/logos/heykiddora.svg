@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Subtle Soft Shadow -->
+  <path d="M 28 46 A 15 15 0 0 1 54 36 A 17 17 0 0 1 76 43 A 14 14 0 0 1 84 62 A 13 13 0 0 1 73 78 L 27 78 A 15 15 0 0 1 15 63 A 14 14 0 0 1 28 46 Z" fill="#E2E8F0" transform="translate(0, 3)" />
+  
+  <!-- Cloud Body -->
+  <path d="M 28 46 A 15 15 0 0 1 54 36 A 17 17 0 0 1 76 43 A 14 14 0 0 1 84 62 A 13 13 0 0 1 73 78 L 27 78 A 15 15 0 0 1 15 63 A 14 14 0 0 1 28 46 Z" fill="#FFFFFF" stroke="#54ACA8" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
+
+  <!-- Left Eye (Open Dot) -->
+  <circle cx="39" cy="58" r="3.2" fill="#24305E" />
+  <circle cx="38" cy="57" r="1" fill="#FFFFFF" />
+
+  <!-- Right Eye (Winking Arch) -->
+  <path d="M 57 58 Q 61 54 65 58" fill="none" stroke="#24305E" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Smile Mouth -->
+  <path d="M 48 62 Q 52 67 56 62" fill="none" stroke="#24305E" stroke-width="2.8" stroke-linecap="round" />
+
+  <!-- Pink Rosy Blushes -->
+  <ellipse cx="32" cy="63" rx="4.5" ry="3" fill="#FF8C76" opacity="0.65" />
+  <ellipse cx="71" cy="63" rx="4.5" ry="3" fill="#FF8C76" opacity="0.65" />
+
+  <!-- Top Right Golden Star -->
+  <polygon points="81,18 83,23 88,23 84,26 86,31 81,28 76,31 78,26 74,23 79,23" fill="#FFC65C" />
+</svg>

@@ -1,0 +1,53 @@
+.container {
+  display: flex;
+  margin: 1.5rem 0.5rem;
+}
+
+.code {
+  margin-left: 2rem;
+}
+
+.code h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.code p {
+  font-size: 1.15rem;
+  line-height: 1.8rem;
+  margin-bottom: 1.75rem;
+  max-width: 800px;
+}
+
+.tag {
+  color: var(--accent-color);
+  font-weight: 500;
+}
+
+.subHeading {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+}
+
+.period {
+  font-size: 0.95rem;
+  color: #8b949e;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.itemBlock {
+  margin-bottom: 2rem;
+}
+
+@media screen and (max-width: 900px) {
+  .container {
+    margin: 1rem 0;
+  }
+  .code {
+    margin-left: 1rem;
+  }
+}
