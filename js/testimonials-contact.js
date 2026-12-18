@@ -8,71 +8,71 @@ document.addEventListener('DOMContentLoaded', () => {
      ======================================================================== */
   const TESTIMONIALS = [
     {
-      name: 'Ritesh Safariya',
-      role: 'Owner | Rama Hair Clinic',
+      name: 'Taha Hashmi',
+      role: 'Owner | Glamur Paints & Inventocube',
       review: 'Smart, on-time n organised guy, I highly recommend him for work. Good luck buddy!',
       stars: 5,
-      image: 'assets/testimonial_ritesh.jpg?v=2',
+      image: 'assets/tahahashmi.png',
       imgPos: '50% 22%',
       imgFit: 'cover',
       bg: '#CBE7FA',          // Sky blue
       ink: '#0F2940',
       subInk: '#274E70',
-      quoteAccent: '#136099',
-      watermark: 'RAMA',
+      quoteAccent: '#2563EB',
+      watermark: 'Glamur',
       darkTheme: false,
       cardBg: '#EBF6FE',
     },
     {
-      name: 'Anurag Tiwari',
-      role: 'Founder | AY Media',
+      name: 'Phillip Livoti',
+      role: 'CEO | Replica Copy Industries',
       review:
-        'Working with Sohail was a great experience. His video editing skills and creative direction brought a fresh perspective to our content. He has a strong eye for detail, understands the vision, and knows how to turn ideas into engaging visuals. Highly professional, creative, and reliable. Would definitely recommend working with him!',
+        'Sohail built the Replica Copy Industries website with a clear understanding of our business and the clients we serve. He presented our litigation support and e-discovery services in a clean, professional site that is easy to navigate. His communication and attention to detail made the process smooth, and the finished website gives us a strong online presence. I would recommend him for website development.',
       stars: 5,
-      image: 'assets/testimonial_anurag.jpg',
+      image: 'assets/phillip.jpeg',
       imgPos: '50% 50%',
       imgFit: 'contain',
       bg: '#EDE2D0',          // Beige
       ink: '#2A2016',
       subInk: '#5E4B37',
       quoteAccent: '#A56D2B',
-      watermark: 'AY MEDIA',
+      watermark: 'REPLICA COPY',
       darkTheme: false,
       cardBg: '#E7E3D9',
     },
     {
-      name: 'Drashti Zatakia',
-      role: 'Founder | Health Streak',
+      name: 'Sami Yousefzai',
+      role: 'Founder | Primeura',
       review:
-        'Working with Sohail was a seamless experience. He understood my vision from the start and translated it into a website that was exactly what I needed. Every detail was thoughtfully executed, and the final result exceeded my expectations. I truly appreciate his professionalism, creativity, and attention to detail. Highly recommended.',
+        'Sohail built a website for Primeura that presents our software, cloud, AI, and marketing services clearly and professionally. He understood what we wanted the site to communicate and made it easy for visitors to explore our work and get in touch. He was responsive throughout the project and paid close attention to the details. I am very pleased with the result.',
       stars: 5,
-      image: 'assets/testimonial_drashti.jpg',
+      image: 'assets/sami.jpg',
       imgPos: '50% 18%',
       imgFit: 'cover',
-      bg: '#D4EEDB',          // Light green
+      bg: '#C0556E',          // Light green
       ink: '#133120',
       subInk: '#2D593E',
-      quoteAccent: '#1C7C4B',
-      watermark: 'HEALTH STREAK',
+      quoteAccent: '#EB5D45',
+      watermark: 'PRIMEURA',
       darkTheme: false,
       cardBg: '#EDF8F0',
     },
     {
-      name: 'Dr Kushal Gangwani',
-      role: 'Owner | Oramax Dental Clinic',
+      name: 'Sudarshan S',
+      role: 'CEO & Founder | Lords Empire Realty',
       review:
         "Had a wonderful experience working with Sohail on my dental clinic's website. He understood exactly what I wanted, delivered a clean and professional design, and made the entire process smooth and hassle-free. His attention to detail and technical expertise really stood out. Highly recommended!",
       stars: 5,
-      image: 'assets/testimonial_kushal.webp',
+      image: 'assets/sudarshan.jpg',
       imgPos: '50% 12%',
       imgFit: 'contain',
-      bg: '#1D4E8F',          // Rich Blue
+      bg: '#A47F49',          // Rich Blue
       ink: '#FFFFFF',
       subInk: '#CEE2FF',
-      quoteAccent: '#7CC4FA',
-      watermark: 'ORAMAX',
+      quoteAccent: '#1B1918',
+      watermark: 'LORDS EMPIRE',
       darkTheme: true,
-      cardBg: '#275CA3',
+      cardBg: '#1B1918',
     },
     {
       name: 'Ayush Arya',
@@ -91,6 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       darkTheme: false,
       cardBg: '#EFF1F4',
     },
+    
   ];
 
   const section = document.getElementById('testimonials');
