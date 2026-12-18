@@ -1,12 +1,12 @@
 /* Edit these arrays to manage the portfolio. Empty URLs never generate fake links.
    Draft entries are clearly marked. Set draft:false after verifying ownership and content. */
 const portfolioProjects = [
-  { name: 'Digital Experts', type: 'Web Developer', image: 'assets/work-digitaleperts.png', url: 'https://www.digitalexperts.com' },
-  { name: 'Glamur Paints', type: 'Web Developer', image: 'assets/work-glamurpaints.png', url: 'https://www.glamurpaints.com/' },
-  { name: 'Omer Perfumes', type: 'Web Developer · E-Commerce', image: 'assets/work-omerperfumes.png', url: 'https://www.omerperfumes.com/' },
-  { name: '4kstreamuk', type: 'Web Developer', image: 'assets/work-4kstreamuk.png', url: 'https://www.4kstreamuk.com/' },
-  { name: 'Rama Hair Clinic', type: 'Website preview', image: 'assets/work-ramahair.jpg', url: '', draft: true },
-  { name: 'AudioKing', type: 'Website preview', image: 'assets/work-audioking.jpg', url: '', draft: true },
+  { name: 'Digital Experts', type: 'Software Agency', image: 'assets/work-digitaleperts.png', url: 'https://www.digitalexperts.com' },
+  { name: 'Glamur Paints', type: 'Paint Brand · E-Commerce', image: 'assets/work-glamurpaints.png', url: 'https://www.glamurpaints.com/' },
+  { name: 'Omer Perfumes', type: 'Fragrances · E-Commerce', image: 'assets/work-omerperfumes.png', url: 'https://www.omerperfumes.com/' },
+  { name: '4kstreamuk', type: 'Streaming Platform', image: 'assets/work-4kstreamuk.png', url: 'https://www.4kstreamuk.com/' },
+  { name: 'Noren Automotive', type: 'Expert Auto Care', image: 'assets/work-noren.png', url: 'https://noren.com.pk/' },
+  { name: 'Primeura', type: 'Software Company', image: 'assets/work-primeura.png', url: 'https://www.primeura.com/' },
   { name: 'Health Streak', type: 'Website preview', image: 'assets/work-healthstreak.jpg', url: '', draft: true },
   { name: 'Techuilla Agency', type: 'Website preview', image: 'assets/work-techuilla.jpg', url: '', draft: true },
   { name: 'Project 09', type: 'Awaiting project details', image: '', url: '', draft: true },
