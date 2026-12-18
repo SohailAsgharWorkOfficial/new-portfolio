@@ -7,7 +7,7 @@ function startScenes() {
     return;
   }
 
-  // Defer 3D setup until after the initial page has painted.
+  // Load the desktop scenes when their sections are close to the viewport.
   const load = () => {
     Promise.all([
       import('./github-treasury.js'),
@@ -18,8 +18,19 @@ function startScenes() {
     }).catch((error) => console.error('Unable to load interactive scenes:', error));
   };
 
-  if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 1500 });
-  else window.setTimeout(load, 0);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      load();
+    }, { rootMargin: '1200px 0px' });
+    ['github-treasury', 'ventures-clouds'].forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+  } else {
+    window.setTimeout(load, 0);
+  }
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startScenes, { once: true });

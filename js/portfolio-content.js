@@ -7,10 +7,10 @@ const portfolioProjects = [
   { name: '4kstreamuk', type: 'Streaming Platform', image: 'assets/work-4kstreamuk.webp', url: 'https://www.4kstreamuk.com/' },
   { name: 'Noren Automotive', type: 'Expert Auto Care', image: 'assets/work-noren.webp', url: 'https://noren.com.pk/' },
   { name: 'Primeura', type: 'Software Company', image: 'assets/work-primeura.webp', url: 'https://www.primeura.com/' },
-  { name: 'Replica Copy Industries', type: 'Litigation Support & E-Discovery', image: 'assets/work-replicacopyindustries.png', url: 'https://www.replicacopyindustries.com/' },
-  { name: 'Beba Brews', type: 'Coffee Brand · E-Commerce', image: 'assets/work-bebabrews.png', url: 'https://www.bebabrews.com/' },
-  { name: 'Confido', type: 'E-Commerce Platform', image: 'assets/work-confido.png', url: 'https://confido-flame.vercel.app/' },
-  { name: 'Lords Empire Realty', type: 'Real Estate Proerty', image: 'assets/work-lordsempirerealty.png', url: 'https://lordsempirerealty.com/' }
+  { name: 'Replica Copy Industries', type: 'Litigation Support & E-Discovery', image: 'assets/work-replicacopyindustries.webp', url: 'https://www.replicacopyindustries.com/' },
+  { name: 'Beba Brews', type: 'Coffee Brand · E-Commerce', image: 'assets/work-bebabrews.webp', url: 'https://www.bebabrews.com/' },
+  { name: 'Confido', type: 'E-Commerce Platform', image: 'assets/work-confido.webp', url: 'https://confido-flame.vercel.app/' },
+  { name: 'Lords Empire Realty', type: 'Real Estate Proerty', image: 'assets/work-lordsempirerealty.webp', url: 'https://lordsempirerealty.com/' }
 ];
 const portfolioSkills = [
   { title: 'Web Engineering', code: '01', icon: '</>', description: 'Custom websites, web applications and scalable digital products.', tags: ['Web development', 'E-commerce', 'Digital products'] },

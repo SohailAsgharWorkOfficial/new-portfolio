@@ -10,7 +10,7 @@
   <meta name="author" content="Sohail Asghar" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://github-contributions-api.jogruber.de https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://github-contributions-api.jogruber.de https://api.github.com https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action https://formsubmit.co;" />
 
   <!-- Google Fonts: Anton (MONIGUE-style display), Fraunces (editorial serif), Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -908,7 +908,11 @@
               <p class="contact-form-sub">Pick what you&rsquo;re building &amp; drop a quick note — replies within 24 hours.</p>
             </div>
 
-            <form id="contactBriefForm" class="contact-form" novalidate>
+            <form id="contactBriefForm" class="contact-form" action="https://formsubmit.co/sohailasghar.workofficial@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="New project brief from Sohail Asghar portfolio" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" id="contactSelectedServices" name="services" value="Web App Development" />
+              <input type="text" class="contact-honeypot" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="contact-field-group">
                 <span class="contact-field-label">WHAT DO YOU NEED?</span>
                 <div class="contact-service-pills" id="contactServicePills" role="group" aria-label="Project services">

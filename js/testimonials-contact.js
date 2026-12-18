@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'Owner | Glamur Paints & Inventocube',
       review: 'Smart, on-time n organised guy, I highly recommend him for work. Good luck buddy!',
       stars: 5,
-      image: 'assets/tahahashmi.png',
+      image: 'assets/tahahashmi.webp',
       imgPos: '50% 22%',
       imgFit: 'cover',
       bg: '#CBE7FA',          // Sky blue
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
       review:
         'Working with Sohail on the Lords Empire Realty website was a great experience. He understood our vision for a premium real estate presence and built a site that presents our property listings, communities, and services clearly. The design feels professional, and visitors can explore opportunities and contact us with ease. His attention to detail and communication made the project smooth from start to finish.',
       stars: 5,
-      image: 'assets/sudarshan.jpg',
+      image: 'assets/sudarshan.webp',
       imgPos: '50% 12%',
       imgFit: 'contain',
       bg: '#A47F49',          // Rich Blue
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
       review:
         'Sohail built an online store for Omer Perfumes that showcases our fragrance collection beautifully and makes it easy for customers to discover and shop their favorites. He understood the premium feel we wanted while keeping the browsing experience simple and clear. Communication was smooth throughout, and I am very pleased with the finished website.',
       stars: 5,
-      image: 'assets/omer.jpg',
+      image: 'assets/omer.webp',
       imgPos: '50% 24%',
       imgFit: 'cover',
       bg: '#ECE0D4',          // Grey
@@ -422,24 +422,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Multi-Select Service Pills
   const pillsWrap = document.getElementById('contactServicePills');
+  const selectedServicesInput = document.getElementById('contactSelectedServices');
+  const syncSelectedServices = () => {
+    if (!selectedServicesInput || !pillsWrap) return;
+    const services = Array.from(pillsWrap.querySelectorAll('.service-pill.is-active'))
+      .map((button) => button.dataset.service)
+      .filter(Boolean);
+    selectedServicesInput.value = services.length ? services.join(', ') : 'General Inquiry';
+  };
   if (pillsWrap) {
     pillsWrap.addEventListener('click', (e) => {
       const btn = e.target.closest('.service-pill');
       if (!btn) return;
       btn.classList.toggle('is-active');
       btn.setAttribute('aria-pressed', String(btn.classList.contains('is-active')));
+      syncSelectedServices();
     });
   }
 
-  // Project Brief Form -> Pre-filled Mailto + Instant Status Feedback
+  // Send project briefs to the portfolio inbox through FormSubmit.
   const briefForm = document.getElementById('contactBriefForm');
   const formStatus = document.getElementById('contactFormStatus');
   if (briefForm) {
-    briefForm.addEventListener('submit', (e) => {
+    const submitButton = briefForm.querySelector('.contact-submit-btn');
+    const submitLabel = submitButton?.querySelector('span');
+    briefForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const nameVal = (document.getElementById('contactName')?.value || '').trim();
-      const emailVal = (document.getElementById('contactEmail')?.value || '').trim();
-      const msgVal = (document.getElementById('contactMessage')?.value || '').trim();
+      if (submitButton?.disabled) return;
+      const nameInput = document.getElementById('contactName');
+      const emailInput = document.getElementById('contactEmail');
+      const messageInput = document.getElementById('contactMessage');
+      const nameVal = nameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const msgVal = messageInput.value.trim();
 
       if (!nameVal || !emailVal || !msgVal) {
         if (formStatus) {
@@ -448,23 +463,49 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return;
       }
-
-      const selectedServices = Array.from(document.querySelectorAll('#contactServicePills .service-pill.is-active'))
-        .map((b) => b.dataset.service)
-        .filter(Boolean);
-      const scopeLine = selectedServices.length ? selectedServices.join(', ') : 'General Inquiry';
-
-      const subject = encodeURIComponent(`Project Inquiry (${scopeLine}) — ${nameVal}`);
-      const body = encodeURIComponent(
-        `Hi Sohail,\n\nName: ${nameVal}\nEmail: ${emailVal}\nInterested in: ${scopeLine}\n\nProject Vision:\n${msgVal}\n`
-      );
-
-      if (formStatus) {
-        formStatus.classList.remove('is-error');
-        formStatus.textContent = 'Opening your email client with your brief…';
+      if (!emailInput.checkValidity()) {
+        if (formStatus) {
+          formStatus.textContent = 'Please enter a valid email address.';
+          formStatus.classList.add('is-error');
+        }
+        emailInput.focus();
+        return;
       }
 
-      window.location.href = `mailto:sohailasghar.workofficial@gmail.com?subject=${subject}&body=${body}`;
+      syncSelectedServices();
+      nameInput.value = nameVal;
+      emailInput.value = emailVal;
+      messageInput.value = msgVal;
+      if (submitButton) submitButton.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending...';
+      if (formStatus) {
+        formStatus.classList.remove('is-error');
+        formStatus.textContent = 'Sending your project brief...';
+      }
+      try {
+        const payload = Object.fromEntries(new FormData(briefForm).entries());
+        const response = await fetch('https://formsubmit.co/ajax/sohailasghar.workofficial@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (!response.ok || (result.success !== true && result.success !== 'true')) {
+          throw new Error('Form submission was not accepted');
+        }
+        if (formStatus) formStatus.textContent = 'Thanks! Your project brief has been submitted.';
+        nameInput.value = '';
+        emailInput.value = '';
+        messageInput.value = '';
+      } catch {
+        if (formStatus) {
+          formStatus.textContent = 'Could not send your brief. Please try again or email me directly.';
+          formStatus.classList.add('is-error');
+        }
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Send Project Brief';
+      }
     });
   }
 
