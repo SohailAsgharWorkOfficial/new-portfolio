@@ -50,8 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
       imgPos: '50% 18%',
       imgFit: 'cover',
       bg: '#C0556E',          // Light green
-      ink: '#133120',
-      subInk: '#2D593E',
+      ink: '#FFFFFF',
+      subInk: '#FFFFFF',
       quoteAccent: '#EB5D45',
       watermark: 'PRIMEURA',
       darkTheme: false,
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Sudarshan S',
       role: 'CEO & Founder | Lords Empire Realty',
       review:
-        "Had a wonderful experience working with Sohail on my dental clinic's website. He understood exactly what I wanted, delivered a clean and professional design, and made the entire process smooth and hassle-free. His attention to detail and technical expertise really stood out. Highly recommended!",
+        'Working with Sohail on the Lords Empire Realty website was a great experience. He understood our vision for a premium real estate presence and built a site that presents our property listings, communities, and services clearly. The design feels professional, and visitors can explore opportunities and contact us with ease. His attention to detail and communication made the project smooth from start to finish.',
       stars: 5,
       image: 'assets/sudarshan.jpg',
       imgPos: '50% 12%',
@@ -75,19 +75,19 @@ document.addEventListener('DOMContentLoaded', () => {
       cardBg: '#1B1918',
     },
     {
-      name: 'Ayush Arya',
-      role: 'Founder | Ayush Media',
+      name: 'Omer Khalil',
+      role: 'Owner | Omer Perfumes',
       review:
-        'Great experience working with Techuilla! They understood my requirements, maintained excellent communication, and delivered a professional website. Their dedication and expertise made the entire process smooth and hassle-free. Highly recommended for website development services!',
+        'Sohail built an online store for Omer Perfumes that showcases our fragrance collection beautifully and makes it easy for customers to discover and shop their favorites. He understood the premium feel we wanted while keeping the browsing experience simple and clear. Communication was smooth throughout, and I am very pleased with the finished website.',
       stars: 5,
-      image: 'assets/testimonial_ayush.webp',
+      image: 'assets/omer.jpg',
       imgPos: '50% 24%',
       imgFit: 'cover',
-      bg: '#DFE2E6',          // Grey
+      bg: '#ECE0D4',          // Grey
       ink: '#1C1F26',
       subInk: '#4A515E',
       quoteAccent: '#3D4452',
-      watermark: 'AYUSH MEDIA',
+      watermark: 'OMER PERFUMES',
       darkTheme: false,
       cardBg: '#EFF1F4',
     },
@@ -427,6 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const btn = e.target.closest('.service-pill');
       if (!btn) return;
       btn.classList.toggle('is-active');
+      btn.setAttribute('aria-pressed', String(btn.classList.contains('is-active')));
     });
   }
 
