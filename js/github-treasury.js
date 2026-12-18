@@ -44,7 +44,7 @@ function lerpHexRGB(c1, c2, t) {
 const LEVEL_COLORS_HEX = [0x1c222b, 0x0e5c31, 0x008c3f, 0x26b847, 0x39e55b];
 const LEVEL_HEIGHTS_3D = [0.09, 1.15, 1.98, 2.75, 3.75];
 
-document.addEventListener('DOMContentLoaded', () => {
+export function initGitHubTreasury() {
   const section = document.getElementById('github-treasury');
   const stage = document.getElementById('treasuryStage');
   const introBlock = document.getElementById('treasuryIntroBlock');
@@ -2267,4 +2267,4 @@ document.addEventListener('DOMContentLoaded', () => {
     updateMasterTimeline(0.016, 0);
     if (isInViewport) startLoop();
   });
-});
+}

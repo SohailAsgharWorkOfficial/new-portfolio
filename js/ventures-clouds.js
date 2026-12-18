@@ -126,7 +126,7 @@ function createCumulusPuffTexture(seed = 1) {
   return tex;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+export function initVenturesClouds() {
   const section = document.getElementById('ventures-clouds');
   const stage = document.getElementById('venturesStage');
   const canvas = document.getElementById('cloudsWebGL');
@@ -470,4 +470,4 @@ document.addEventListener('DOMContentLoaded', () => {
   resizeCloudCanvas();
   updateVenturesTimeline(0.016, 0);
   if (isInViewport) startLoop();
-});
+}

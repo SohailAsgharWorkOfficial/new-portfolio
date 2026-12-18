@@ -1,16 +1,16 @@
 /* Edit these arrays to manage the portfolio. Empty URLs never generate fake links.
    Draft entries are clearly marked. Set draft:false after verifying ownership and content. */
 const portfolioProjects = [
-  { name: 'Digital Experts', type: 'Software Agency', image: 'assets/work-digitaleperts.png', url: 'https://www.digitalexperts.com' },
-  { name: 'Glamur Paints', type: 'Paint Brand · E-Commerce', image: 'assets/work-glamurpaints.png', url: 'https://www.glamurpaints.com/' },
-  { name: 'Omer Perfumes', type: 'Fragrances · E-Commerce', image: 'assets/work-omerperfumes.png', url: 'https://www.omerperfumes.com/' },
-  { name: '4kstreamuk', type: 'Streaming Platform', image: 'assets/work-4kstreamuk.png', url: 'https://www.4kstreamuk.com/' },
-  { name: 'Noren Automotive', type: 'Expert Auto Care', image: 'assets/work-noren.png', url: 'https://noren.com.pk/' },
-  { name: 'Primeura', type: 'Software Company', image: 'assets/work-primeura.png', url: 'https://www.primeura.com/' },
-  { name: 'Health Streak', type: 'Website preview', image: 'assets/work-healthstreak.jpg', url: '', draft: true },
-  { name: 'Techuilla Agency', type: 'Website preview', image: 'assets/work-techuilla.jpg', url: '', draft: true },
-  { name: 'Project 09', type: 'Awaiting project details', image: '', url: '', draft: true },
-  { name: 'Project 10', type: 'Awaiting project details', image: '', url: '', draft: true }
+  { name: 'Digital Experts', type: 'Software Agency', image: 'assets/work-digitaleperts.webp', url: 'https://www.digitalexperts.com' },
+  { name: 'Glamur Paints', type: 'Paint Brand · E-Commerce', image: 'assets/work-glamurpaints.webp', url: 'https://www.glamurpaints.com/' },
+  { name: 'Omer Perfumes', type: 'Fragrances · E-Commerce', image: 'assets/work-omerperfumes.webp', url: 'https://www.omerperfumes.com/' },
+  { name: '4kstreamuk', type: 'Streaming Platform', image: 'assets/work-4kstreamuk.webp', url: 'https://www.4kstreamuk.com/' },
+  { name: 'Noren Automotive', type: 'Expert Auto Care', image: 'assets/work-noren.webp', url: 'https://noren.com.pk/' },
+  { name: 'Primeura', type: 'Software Company', image: 'assets/work-primeura.webp', url: 'https://www.primeura.com/' },
+  { name: 'Replica Copy Industries', type: 'Litigation Support & E-Discovery', image: 'assets/work-replicacopyindustries.png', url: 'https://www.replicacopyindustries.com/' },
+  { name: 'Beba Brews', type: 'Coffee Brand · E-Commerce', image: 'assets/work-bebabrews.png', url: 'https://www.bebabrews.com/' },
+  { name: 'Confido', type: 'E-Commerce Platform', image: 'assets/work-confido.png', url: 'https://confido-flame.vercel.app/' },
+  { name: 'Lords Empire Realty', type: 'Real Estate Proerty', image: 'assets/work-lordsempirerealty.png', url: 'https://lordsempirerealty.com/' }
 ];
 const portfolioSkills = [
   { title: 'Web Engineering', code: '01', icon: '</>', description: 'Custom websites, web applications and scalable digital products.', tags: ['Web development', 'E-commerce', 'Digital products'] },

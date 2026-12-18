@@ -3338,13 +3338,16 @@ a.work-card-box:hover .work-card-visit {
   border: 1.5px solid rgba(212, 148, 58, 0.42);
   box-shadow: 0 12px 28px rgba(20, 20, 24, 0.05);
   margin-bottom: 18px;
-  max-width: 510px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .contact-email-meta {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .contact-meta-label {
@@ -3357,10 +3360,12 @@ a.work-card-box:hover .work-card-visit {
 
 .contact-email-link {
   font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(1.12rem, 1.5vw, 1.38rem);
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
   font-weight: 600;
   color: var(--ink-ash);
   text-decoration: none;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
   transition: color 0.22s ease;
 }
 
@@ -3369,6 +3374,8 @@ a.work-card-box:hover .work-card-visit {
 }
 
 .contact-copy-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
   padding: 9px 18px;
   border-radius: 10px;
   border: 1.5px solid rgba(58, 58, 64, 0.18);
@@ -3386,6 +3393,11 @@ a.work-card-box:hover .work-card-visit {
   background: #141417;
   color: #F4CE3B;
   border-color: #141417;
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  .contact-email-card { flex-direction: column; align-items: stretch; }
+  .contact-copy-btn { align-self: flex-end; }
 }
 
 .contact-meta-row {
@@ -3894,3 +3906,139 @@ a.work-card-box:hover .work-card-visit {
 .skill-tags li { border:1px solid rgba(212,148,58,.3); background:#fbf8ed; border-radius:999px; padding:7px 12px; font:500 .76rem 'Inter',sans-serif; color:var(--ink-ash); }
 .work-row--right .skill-tags { justify-content:flex-end; }
 @media(max-width:1080px) { .work-row--right .skill-sign {order:1} .work-row--right .skill-info {order:2} .work-row--right .skill-tags {justify-content:flex-start} .skills-list{gap:72px} }
+
+/* Compact phone layout and static alternatives to the desktop 3D journeys. */
+@media (max-width: 640px) {
+  .hero {
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+  }
+
+  .hero-brand-mark {
+    top: 12px;
+    left: 16px;
+    font-size: 1.1rem;
+  }
+
+  .top-cta-group { top: 14px; right: 16px; }
+  .hire-me-btn { min-width: 86px; height: 38px; padding: 0 12px; font-size: .88rem; }
+  .book-call-btn { display: none; }
+  .book-call-toast { right: 16px; top: 60px; }
+
+  .social-sidebar {
+    top: 70px;
+    left: 16px;
+    height: auto;
+    flex-direction: row;
+    gap: 8px;
+  }
+  body.hero-revealed .social-sidebar { transform: none; }
+  .social-sidebar a { width: 40px; height: 40px; }
+  .age-stepper { display: none; }
+
+  .hero-portrait-stage {
+    height: min(68svh, 530px);
+    max-width: 100vw;
+    bottom: 34px;
+  }
+  .hero-identity { width: calc(100% - 24px); bottom: 0; }
+  .hero-name {
+    font-size: clamp(2.15rem, 9vw, 3.35rem);
+    white-space: normal;
+    flex-wrap: wrap;
+    line-height: .98;
+  }
+  .hero-bio { width: 100%; font-size: .84rem; padding: 10px 12px 14px; }
+
+  .section { padding: 64px 0 40px; }
+  .section-container { padding: 0 20px; }
+  .about-layout { gap: 30px; }
+  .about-content { padding-top: 0; gap: 18px; }
+  .about-wall-backdrop { display: none; }
+  .about-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    height: auto;
+    max-width: 100%;
+  }
+  .about-gallery .gallery-item {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+  .hanging-wire { display: none; }
+  .gallery-frame { border-width: 5px; padding: 4px; }
+  .about-cta-card { padding: 22px; }
+
+  .works-header { margin-bottom: 48px; }
+  .works-list, .skills-list { gap: 42px; }
+  .work-row { min-width: 0; }
+  .work-row--left, .work-row--right { gap: 14px; }
+  .work-card-box { padding: 7px; border-radius: 14px; }
+  .work-card-media { border-radius: 9px; aspect-ratio: 16 / 9; }
+  .work-info { padding: 18px; }
+  .works-road-layer { display: none; }
+  .skills-journey { padding-top: 72px; }
+  .skills-header { padding: 22px; margin-bottom: 42px; }
+  .skill-sign { min-height: 160px; }
+  .work-video-toolbar { flex-wrap: wrap; }
+
+  .treasury-section { height: auto; padding: 76px 20px; }
+  .treasury-stage { position: relative; height: auto; overflow: visible; }
+  .treasury-ui-layer { width: 100%; padding: 0; gap: 24px; pointer-events: auto; }
+  .treasury-title { white-space: normal; font-size: clamp(2.2rem, 9vw, 3.2rem); }
+  .treasury-subtitle { font-size: .95rem; }
+  .github-2d-chrome { width: 100%; }
+  .gh-board-top { justify-content: center; text-align: center; }
+  .gh-account-pill { max-width: 100%; font-size: .68rem; overflow-wrap: anywhere; }
+  .gh-account-pill span { min-width: 0; }
+  .gh-stats-row, .gh-plate-aperture, .gh-board-legend,
+  .treasury-canvas, .gh-2d-tooltip, .city-minimap-wrap,
+  .city-speedo-wrap, .new-page-reveal { display: none !important; }
+
+  .ventures-section { height: auto; margin-top: 0; pointer-events: auto; background: #f8f7f4; }
+  .ventures-stage { position: relative; height: auto; padding: 56px 20px; opacity: 1; overflow: visible; pointer-events: auto; }
+  .ventures-sky-bg, .ventures-clouds-canvas, .cloud-fly-stage { display: none; }
+  .ventures-split-showcase { width: 100%; padding: 0; opacity: 1; pointer-events: auto; }
+  .ventures-split-grid { gap: 16px; }
+  .venture-half { width: 100%; padding: 20px; gap: 16px; background: #fff; border: 1px solid var(--border-light); border-radius: 18px; transform: none !important; }
+  .venture-lockup--split { width: 100%; gap: 12px; align-items: center; }
+  .venture-logo-stack { gap: 6px; }
+  .venture-lockup--split .venture-lockup-logo { height: 54px; }
+  .venture-lockup--split .venture-lockup-title { height: auto; font-size: clamp(1.65rem, 7vw, 2.3rem); line-height: 1; }
+  .venture-accent-rule { width: 42px; min-width: 0; height: 2px; }
+  .venture-copy { font-size: .96rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .venture-center-column { min-width: 0; padding: 0; gap: 8px; }
+  .venture-center-cross { width: 28px; opacity: 1; transform: none; }
+  .venture-center-divider { width: 100%; height: 1px; opacity: 1; transform: none; }
+
+  .testimonials-section { min-height: 0; padding: 70px 20px 60px; }
+  .t-watermark { font-size: 14vw; }
+  .t-orbit-wrap { width: 100%; height: 205px; }
+  .t-orbit-card { width: 150px; height: 178px; margin-left: -75px; margin-top: -89px; }
+  .t-orbit-card[data-slot="-1"] { transform: translate3d(-105px, 20px, 0) scale(.55) rotate(-16deg); }
+  .t-orbit-card[data-slot="1"] { transform: translate3d(105px, 20px, 0) scale(.55) rotate(16deg); }
+  .t-nav-arrow { top: 40%; }
+  .t-quote-text { font-size: 1.04rem; }
+
+  .contact-section { padding: 64px 20px 28px; }
+  .contact-grid { gap: 36px; }
+  .contact-heading { font-size: clamp(2.45rem, 10vw, 3.3rem); }
+  .contact-email-card { flex-wrap: wrap; padding: 16px; }
+  .contact-email-meta { min-width: 0; }
+  .contact-email-link { overflow-wrap: anywhere; font-size: 1rem; }
+  .contact-form-card { padding: 22px; }
+  .site-footer { align-items: flex-start; }
+}
+
+@media (max-width: 360px) {
+  .section-container { padding: 0 16px; }
+  .hero-name { font-size: 2.05rem; }
+  .social-sidebar a { width: 36px; height: 36px; }
+  .venture-half { padding: 16px; }
+  .venture-lockup--split .venture-lockup-title { font-size: 1.5rem; }
+}

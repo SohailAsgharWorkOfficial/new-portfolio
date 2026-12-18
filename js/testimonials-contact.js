@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
       review:
         "Had a wonderful experience working with Sohail on my dental clinic's website. He understood exactly what I wanted, delivered a clean and professional design, and made the entire process smooth and hassle-free. His attention to detail and technical expertise really stood out. Highly recommended!",
       stars: 5,
-      image: 'assets/testimonial_kushal.png',
+      image: 'assets/testimonial_kushal.webp',
       imgPos: '50% 12%',
       imgFit: 'contain',
       bg: '#1D4E8F',          // Rich Blue
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
       review:
         'Great experience working with Techuilla! They understood my requirements, maintained excellent communication, and delivered a professional website. Their dedication and expertise made the entire process smooth and hassle-free. Highly recommended for website development services!',
       stars: 5,
-      image: 'assets/testimonial_ayush.jpg',
+      image: 'assets/testimonial_ayush.webp',
       imgPos: '50% 24%',
       imgFit: 'cover',
       bg: '#DFE2E6',          // Grey
@@ -150,7 +150,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const img = document.createElement('img');
       img.src = item.image;
       img.alt = `${item.name} — ${item.role}`;
-      img.loading = 'eager';
+      img.loading = 'lazy';
+      img.decoding = 'async';
       img.style.objectFit = item.imgFit;
       img.style.objectPosition = item.imgPos;
 

@@ -18,8 +18,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
@@ -35,7 +35,8 @@
       var hashNonHero = Boolean(window.location.hash && window.location.hash !== '#hero');
       var threshold = (window.innerHeight || 800) * 0.3;
       var scrolledPastHero = window.scrollY > threshold || (isReloadOrBack && savedY > threshold) || hashNonHero;
-      if (scrolledPastHero) {
+      var compactViewport = window.matchMedia('(max-width: 640px)').matches;
+      if (scrolledPastHero || compactViewport) {
         window.__SKIP_INTRO__ = true;
         window.__RESTORE_SCROLL_Y__ = window.scrollY > threshold ? window.scrollY : savedY;
         document.body.classList.add('hero-revealed', 'skip-intro');
@@ -216,9 +217,9 @@
       <!-- LAYER 3: Centered 4K-Upscaled Solid Cutout Portrait Slideshow (Fade-Out / Fade-In every 2.5s) -->
       <div class="hero-portrait-stage">
         <div class="hero-portrait-frame" id="heroSlideshow">
-          <img class="hero-portrait-img active" src="assets/hero-1.png" alt="Sohail Asghar — Smiling" />
-          <img class="hero-portrait-img" src="assets/hero-2.png" alt="Sohail Asghar — Adjusting Glasses" />
-          <img class="hero-portrait-img" src="assets/hero-3.png" alt="Sohail Asghar — Thinking" />
+          <img class="hero-portrait-img active" src="assets/hero-1.webp" alt="Sohail Asghar — Smiling" fetchpriority="high" decoding="async" width="1086" height="1448" />
+          <img class="hero-portrait-img" src="assets/hero-2.webp" alt="Sohail Asghar — Adjusting Glasses" loading="lazy" decoding="async" width="1086" height="1448" />
+          <img class="hero-portrait-img" src="assets/hero-3.webp" alt="Sohail Asghar — Thinking" loading="lazy" decoding="async" width="1086" height="1448" />
         </div>
       </div>
 
@@ -409,21 +410,21 @@
               <div class="gallery-item" style="--delay: 2;" data-project-id="project-2">
                 <div class="hanging-wire"></div>
                 <div class="gallery-frame">
-                  <img src="assets/about_frame1.png" alt="Sohail Portrait" class="gallery-img" loading="lazy" />
+                  <img src="assets/about_frame1.webp" alt="Sohail Portrait" class="gallery-img" loading="lazy" decoding="async" width="1605" height="980" />
                 </div>
               </div>
               <!-- Frame 3 -->
               <div class="gallery-item" style="--delay: 3;" data-project-id="project-3">
                 <div class="hanging-wire"></div>
                 <div class="gallery-frame">
-                  <img src="assets/project3.jpg" alt="Classroom Presentation" class="gallery-img" loading="lazy" />
+                  <img src="assets/project3.webp" alt="Classroom Presentation" class="gallery-img" loading="lazy" decoding="async" width="2416" height="1643" />
                 </div>
               </div>
               <!-- Frame 4 -->
               <div class="gallery-item" style="--delay: 4;" data-project-id="project-4">
                 <div class="hanging-wire"></div>
                 <div class="gallery-frame">
-                  <img src="assets/project4.JPG" alt="Motorcycles Brand Film" class="gallery-img" loading="lazy" />
+                  <img src="assets/project4.webp" alt="Motorcycles Brand Film" class="gallery-img" loading="lazy" decoding="async" width="3984" height="2656" />
                 </div>
               </div>
             </div>
@@ -887,7 +888,7 @@
               </div>
               <div class="contact-meta-pill">
                 <span class="contact-meta-label">VENTURES</span>
-                <span class="contact-meta-value">Techuilla Agency &times; Paradigm</span>
+                <span class="contact-meta-value">Digital Experts &times; Primeura</span>
               </div>
             </div>
 
@@ -996,8 +997,7 @@
 
   <script src="js/portfolio-content.js"></script>
   <script src="script.js"></script>
-  <script type="module" src="js/github-treasury.js"></script>
-  <script type="module" src="js/ventures-clouds.js"></script>
+  <script type="module" src="js/scenes-loader.js"></script>
   <script src="js/testimonials-contact.js"></script>
 </body>
 </html>

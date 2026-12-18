@@ -267,6 +267,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const prevIdx = currentIndex;
       const nextIdx = (currentIndex + 1) % slides.length;
 
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        slides[nextIdx].classList.add('active');
+        slides[prevIdx].classList.remove('active');
+        currentIndex = nextIdx;
+        return;
+      }
+
       // Fade out current portrait cleanly
       slides[prevIdx].classList.remove('active');
 
@@ -291,6 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function startNameFlicker() {
     if (flickerStarted) return;
+    if (window.matchMedia('(max-width: 640px)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     flickerStarted = true;
 
@@ -455,15 +463,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  updateAgeStepper(false);
-  const scheduleNextAgeTick = () => {
-    const msUntilNextSecond = 1000 - (Date.now() % 1000) + 12;
-    setTimeout(() => {
-      updateAgeStepper(true);
-      scheduleNextAgeTick();
-    }, msUntilNextSecond);
-  };
-  scheduleNextAgeTick();
+  if (!window.matchMedia('(max-width: 640px)').matches) {
+    updateAgeStepper(false);
+    const scheduleNextAgeTick = () => {
+      const msUntilNextSecond = 1000 - (Date.now() % 1000) + 12;
+      setTimeout(() => {
+        updateAgeStepper(true);
+        scheduleNextAgeTick();
+      }, msUntilNextSecond);
+    };
+    scheduleNextAgeTick();
+  }
 
   /* ========================================================================
      5. MAGNETIC HOVER ON LEFT SOCIAL BUTTONS
@@ -627,7 +637,8 @@ document.addEventListener('DOMContentLoaded', () => {
      ======================================================================== */
   const worksSection = document.getElementById('works');
   const roadCanvas = document.getElementById('worksRoadCanvas');
-  const roadCtx = roadCanvas ? roadCanvas.getContext('2d') : null;
+  const roadCtx = roadCanvas && !window.matchMedia('(max-width: 640px)').matches
+    ? roadCanvas.getContext('2d') : null;
   const workCards = Array.from(document.querySelectorAll('#worksList .work-card-box, #skillsList .road-skill-anchor'));
 
   let roadPoints = []; // [{ x, y, len }]
@@ -888,19 +899,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  window.addEventListener('scroll', onRoadScroll, { passive: true });
-  window.addEventListener('resize', buildCurvingRoadPath, { passive: true });
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => setTimeout(buildCurvingRoadPath, 80));
-  }
-  setTimeout(buildCurvingRoadPath, 160);
-  window.addEventListener('load', buildCurvingRoadPath);
-  if (worksSection && typeof ResizeObserver !== 'undefined') {
-    let roadResizeFrame = 0;
-    new ResizeObserver(() => {
-      cancelAnimationFrame(roadResizeFrame);
-      roadResizeFrame = requestAnimationFrame(buildCurvingRoadPath);
-    }).observe(worksSection);
+  if (roadCtx) {
+    window.addEventListener('scroll', onRoadScroll, { passive: true });
+    window.addEventListener('resize', buildCurvingRoadPath, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => setTimeout(buildCurvingRoadPath, 80));
+    }
+    setTimeout(buildCurvingRoadPath, 160);
+    window.addEventListener('load', buildCurvingRoadPath);
+    if (worksSection && typeof ResizeObserver !== 'undefined') {
+      let roadResizeFrame = 0;
+      new ResizeObserver(() => {
+        cancelAnimationFrame(roadResizeFrame);
+        roadResizeFrame = requestAnimationFrame(buildCurvingRoadPath);
+      }).observe(worksSection);
+    }
   }
 
   /* ========================================================================
